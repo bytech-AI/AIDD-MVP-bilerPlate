@@ -1,12 +1,12 @@
 #!/bin/bash
 set -euo pipefail
 
-# REPO_URL="https://github.com/<your-username>/AIDD-MVP-bilerPlate.git"
 # リポジトリURLを設定してください。
-REPO_URL="https://github.com/shogo-tanaka-work/AIDD-MVP-bilerPlate.git"
+REPO_URL="https://github.com/bytech-AI/AIDD-MVP-bilerPlate.git"
 
-# クローンしたリポジトリの保存先を設定してください。
-DEFAULT_TARGET_DIR="/Volumes/PortableSSD/Documents/codes/byTech"
+# デフォルトの作成先: このスクリプトが置かれたリポジトリの親ディレクトリ
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+DEFAULT_TARGET_DIR="$(dirname "$SCRIPT_DIR")"
 
 if [ $# -eq 0 ]; then
   echo "使い方: ./init.sh <プロジェクト名> [作成先ディレクトリ]"
