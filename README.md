@@ -4,32 +4,31 @@
 
 ## 概要
 
-（何をするアプリか1〜2行で）
+（何をするGASツールか1〜2行で）
 
 ## セットアップ
 
 ```bash
 git clone <repository-url>
 cd <project-name>
-cp .env.example .env
-# .env を編集して環境変数を設定
-npm ci
+clasp login
+clasp clone <scriptId> --rootDir src
 ```
 
 ## 開発
 
 ```bash
-npm run dev       # 開発サーバー起動
-npm test          # テスト実行
-npm run lint      # リント
-npm run build     # ビルド
+clasp push          # GASにプッシュ
+clasp pull          # GASからプル
+clasp open          # スクリプトエディタを開く
+clasp logs          # 実行ログを確認
 ```
+
+## Script Properties
+
+GAS スクリプトエディタ > プロジェクトの設定 > スクリプトプロパティ で設定する。
+一覧は [.env.example](.env.example) を参照。
 
 ## 技術スタック
 
 詳細は [docs/SPEC.md](docs/SPEC.md) を参照。
-
-## ドキュメント
-
-- [仕様書](docs/SPEC.md)
-- [アーキテクチャ決定記録](docs/ARCH.md)

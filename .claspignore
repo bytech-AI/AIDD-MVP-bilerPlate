@@ -1,0 +1,11 @@
+docs/**
+.claude/**
+.github/**
+.git/**
+README.md
+CLAUDE.md
+TEMPLATE_USAGE.md
+.env*
+.gitignore
+.claspignore
+init.sh

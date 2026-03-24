@@ -5,14 +5,14 @@ body:
   - type: markdown
     attributes:
       value: |
-        受入条件を具体的に書いてください。`@claude` が実装します。
+        受入条件を具体的に書いてください。
 
   - type: textarea
     id: summary
     attributes:
       label: 機能の概要
       description: 何を作りたいか1〜2行で
-      placeholder: "例: ユーザーがメールアドレスでサインアップできるようにする"
+      placeholder: "例: スプレッドシートの更新をSlackに自動通知する"
     validations:
       required: true
 
@@ -22,9 +22,8 @@ body:
       label: 受入条件（完了の定義）
       value: |
         - [ ] ○○ができること
-        - [ ] 正常系のテストが通ること
-        - [ ] 異常系（空入力・失敗ケース）のテストが通ること
-        - [ ] 型エラー・リントエラーがないこと
+        - [ ] debug_ 関数で動作確認できること
+        - [ ] エラー時に適切なハンドリングがされていること
     validations:
       required: true
 
@@ -32,7 +31,7 @@ body:
     id: scope_out
     attributes:
       label: やらないこと（スコープ外）
-      placeholder: "例: メール認証は実装しない / OAuthは v2 以降"
+      placeholder: "例: エラー通知は別イシューで対応"
 
   - type: dropdown
     id: priority

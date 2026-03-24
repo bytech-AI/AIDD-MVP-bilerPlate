@@ -5,13 +5,13 @@ body:
   - type: markdown
     attributes:
       value: |
-        再現手順を明確に書いてください。`@claude` が修正します。
+        再現手順を明確に書いてください。
 
   - type: textarea
     id: description
     attributes:
       label: バグの内容
-      placeholder: "例: ログインフォームで空のメールアドレスを送信するとサーバーエラーになる"
+      placeholder: "例: onEdit トリガーで特定のシートを編集すると権限エラーになる"
     validations:
       required: true
 
@@ -20,10 +20,9 @@ body:
     attributes:
       label: 再現手順
       value: |
-        1. ○○を開く
-        2. ○○を入力する（または空のまま）
-        3. ○○をクリックする
-        4. エラーが発生する
+        1. ○○シートの○○セルを編集する
+        2. トリガーが発火する
+        3. エラーが発生する（実行ログ: ○○）
     validations:
       required: true
 
@@ -31,7 +30,7 @@ body:
     id: expected
     attributes:
       label: 期待する動作
-      placeholder: "バリデーションエラーメッセージが表示されるべき"
+      placeholder: "正常に処理が完了し、Slackに通知が飛ぶべき"
     validations:
       required: true
 
@@ -39,6 +38,6 @@ body:
     id: actual
     attributes:
       label: 実際の動作
-      placeholder: "500 Internal Server Error が返る"
+      placeholder: "Exception: You do not have permission to call... というエラーが出る"
     validations:
       required: true
