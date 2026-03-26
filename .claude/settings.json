@@ -26,9 +26,36 @@
       "Bash(wget *)",
       "Bash(chmod *)",
       "Bash(git push --force *)",
+      "Bash(git push origin main)",
+      "Bash(git push origin main *)",
+      "Bash(git commit --amend *)",
       "Read(./.env)",
       "Read(./.env.*)",
       "Read(./.env.local)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash(git commit *)",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "npm test 2>&1 && npm run typecheck 2>&1; if [ $? -ne 0 ]; then echo 'BLOCK: テストまたは型チェックが失敗しています。修正後に再度コミットしてください。'; exit 1; fi"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '[ハンドオフ確認] 未完了の作業がある場合、現在の状態・次のステップ・重要な判断をまとめてください。'"
+          }
+        ]
+      }
     ]
   }
 }
